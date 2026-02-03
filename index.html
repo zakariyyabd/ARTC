@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <title>LES CODES D'ARTICLE SME AGADIR</title>
+</head>
+<body>
+    <header>
+      <h1>LES CODES D'ARTICLE SME AGADIR</h1>
+      <div style="font-size: 11px; opacity: 0.8; letter-spacing: 3px; margin-top: 8px; font-weight: 900;">GESTION LOGISTIQUE AGADIR</div>
+    </header>
+    
+    <div class="container">
+        <!-- ACTIONS PRINCIPALES -->
+        <div style="display: flex; gap: 10px; margin-bottom: 25px;">
+          <button class="btn-main" onclick="openModal()" style="flex: 3;">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Ajouter un article
+          </button>
+          <button onclick="resetDatabase()" style="flex: 1; border-radius: 20px; border: 2px solid #e2e8f0; background: white; font-weight: 900; color: #94a3b8; cursor: pointer; text-transform: uppercase; font-size: 10px;">Reset</button>
+        </div>
+        
+        <input type="text" id="search" class="search-box" placeholder="Rechercher (Dénomination ou Code SAP)..." autocomplete="off">
+        
+        <div id="count" style="margin-bottom: 20px; font-size: 11px; font-weight: 900; color: #1e3a8a; text-transform: uppercase; text-align: center; background: white; display: inline-block; padding: 10px 20px; border-radius: 15px; border: 1px solid #e2e8f0; margin-left: 50%; transform: translateX(-50%);"></div>
+        
+        <div id="list" class="list"></div>
+    </div>
+
+    <!-- MODAL FORMULAIRE -->
+    <div id="modalOverlay" class="modal-overlay" onclick="closeModal()">
+      <div class="modal" onclick="event.stopPropagation()">
+        <h2 id="modalTitle">Nouvel Article</h2>
+        <div class="form-group">
+          <label>Dénomination Complète</label>
+          <input type="text" id="denInput" class="form-input" placeholder="Ex: TOVEX S2 40/500">
+        </div>
+        <div class="form-group">
+          <label>Code Article / SAP</label>
+          <input type="text" id="codeInput" class="form-input" placeholder="Ex: PFNEXP...">
+        </div>
+        <div class="modal-footer">
+          <button class="btn-save" onclick="saveItem()">Sauvegarder</button>
+          <button class="btn-cancel" onclick="closeModal()">Annuler</button>
+        </div>
+      </div>
+    </div>
+
+    <footer style="text-align: center; padding: 60px 20px; color: #94a3b8; font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.3em; margin-top: 50px; background: white; border-top: 2px solid #f1f5f9;">
+      SME AGADIR LOGISTICS &copy; 2026
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+    
